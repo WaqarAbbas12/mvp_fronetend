@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Check, CircleHelp, CloudUpload, Cpu, FileCode2, FileLock2, GitBranch, Layers3, LoaderCircle, Network, Sparkles, Workflow, X } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, CircleHelp, CloudUpload, FileCode2, FileLock2, LoaderCircle, Workflow, X } from "lucide-react"
 import { apiUrl } from "@/lib/api"
+import { FeatureCarousel } from "@/components/feature-carousel"
+import { PipelineSteps } from "@/components/pipeline-steps"
 
 type Sample = { id: string; name: string; description: string; file: string; filename?: string; model_type?: string }
 const fallbackSamples: Sample[] = [
@@ -11,17 +13,6 @@ const fallbackSamples: Sample[] = [
   { id: "random-forest-joblib", name: "Forest, no wrapper", description: "RandomForestClassifier · 240 trees", file: "forest.joblib", model_type: "Random Forest" },
   { id: "deep-decision-tree", name: "Deep decision tree", description: "DecisionTreeRegressor · max depth 18", file: "tree.pkl", model_type: "Decision Tree" },
   { id: "unscaled-linear-regression", name: "Unscaled baseline", description: "LinearRegression · no preprocessing", file: "linear.pkl", model_type: "Linear Regression" },
-]
-const steps = [
-  ["01", "Restricted deserialization", "Safely inspect serialized artifacts."],
-  ["02", "Model type detection", "Identify estimators and their family."],
-  ["03", "Parameter extraction", "Read learned attributes and settings."],
-  ["04", "Preprocessing detection", "Find scalers, encoders, and pipeline steps."],
-  ["05", "Rule-based reconstruction", "Build the pipeline from known evidence."],
-  ["06", "Meta-model inference", "Predict likely missing training choices."],
-  ["07", "GenAI explanation", "Turn technical evidence into a clear story."],
-  ["08", "Confidence & provenance", "Tag every claim with source and certainty."],
-  ["09", "Report generation", "Deliver a readable report and diagram."],
 ]
 
 export function AgentMark({ large = false }: { large?: boolean }) {
@@ -91,10 +82,9 @@ export function SeroDeepLanding() {
       <div className="sample-foot"><span><i className="green-dot"/> Samples are analyzed securely in your workspace.</span></div>
     </section>
 
-    <section className="pipeline-section" id="reports"><div className="pipeline-intro"><span className="eyebrow">FROM BINARY TO BACKSTORY</span><h2>Nine steps.<br/><span>One explainable pipeline.</span></h2><p>Each stage adds context without blurring the line between what the artifact shows and what the system infers.</p><a className="text-link" href="#workspace">Explore the workspace <ArrowRight size={16}/></a><div className="pipeline-side-note"><Network size={16}/> Evidence → reconstruction → explanation</div></div>
-      <div className="pipeline-list">{steps.map(([number, title, desc], index) => <article className="pipeline-row" key={number}><span className={`step-number step-tone-${index % 3}`}>{number}</span><div className="step-copy"><h3>{title}</h3><p>{desc}</p></div>{index < steps.length - 1 && <span className="step-connector"/>}<ArrowRight className="step-arrow" size={15}/></article>)}</div></section>
+    <PipelineSteps />
 
-    <section className="proof-section"><div className="proof-heading"><span className="eyebrow">BUILT FOR TRACEABILITY</span><h2>Useful answers. Honest uncertainty.</h2></div><div className="proof-carousel" aria-label="SeroDeep AI capabilities, moving carousel"><div className="proof-carousel-track"><article><div className="proof-icon proof-blue"><Cpu size={19}/></div><h3>Built for sklearn</h3><p>Linear and logistic regression, decision trees, random forests, and composed pipelines.</p></article><article><div className="proof-icon proof-teal"><GitBranch size={19}/></div><h3>Evidence stays visible</h3><p>Keep extracted attributes, reconstruction logic, and model-generated hypotheses distinct.</p></article><article><div className="proof-icon proof-amber"><Sparkles size={19}/></div><h3>Confidence has context</h3><p>Inferred claims come with confidence scores—not dressed up as observed facts.</p></article><article aria-hidden="true"><div className="proof-icon proof-blue"><Cpu size={19}/></div><h3>Built for sklearn</h3><p>Linear and logistic regression, decision trees, random forests, and composed pipelines.</p></article><article aria-hidden="true"><div className="proof-icon proof-teal"><GitBranch size={19}/></div><h3>Evidence stays visible</h3><p>Keep extracted attributes, reconstruction logic, and model-generated hypotheses distinct.</p></article><article aria-hidden="true"><div className="proof-icon proof-amber"><Sparkles size={19}/></div><h3>Confidence has context</h3><p>Inferred claims come with confidence scores—not dressed up as observed facts.</p></article></div></div></section>
+    <FeatureCarousel />
 
     <section className="closing-cta"><div className="closing-orb"><Workflow size={25}/></div><div><span className="eyebrow">YOUR MODEL IS THE STARTING POINT</span><h2>Make the invisible legible.</h2><p>Open a workspace to reconstruct the path behind your next model.</p></div><div className="closing-actions"><Link className="button button-coral" href="/workspace">Open workspace <ArrowRight size={16}/></Link><a className="closing-link" href="mailto:hello@serodeep.ai">Talk to our team <ArrowUpRight size={15}/></a></div></section>
     <footer className="site-footer"><a className="brand footer-brand" href="#top"><AgentMark/><span>SeroDeep<span className="brand-ai"> AI</span></span></a><span>Model provenance, without the guesswork.</span><span className="footer-right">Made for the curious <CircleHelp size={14}/></span></footer>

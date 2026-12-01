@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { AnalysisConsole } from "@/components/analysis-console"
+import { Workspace } from "@/components/workspace"
 
 export const metadata: Metadata = {
   title: "Workspace | SeroDeep AI",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function WorkspacePage() {
-  return <AnalysisConsole />
+  return <Workspace />
 }
