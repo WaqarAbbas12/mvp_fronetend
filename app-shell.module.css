@@ -1,0 +1,59 @@
+.app {
+  --surface: #141023;
+  --surface-raised: #1c1730;
+  --surface-soft: #090616;
+  --line: #342d46;
+  --muted: #c0b9ca;
+  --text: #f7f4ed;
+  --blue: #e2bd37;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(ellipse 48% 30% at 82% -12%, rgba(33, 82, 175, .17), transparent 76%), #080b10;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 30px;
+  padding: 0 clamp(18px, 4vw, 54px);
+  border-bottom: 1px solid rgba(50, 62, 77, .74);
+  background: rgba(8, 11, 16, .88);
+  backdrop-filter: blur(18px);
+}
+.brand { display: inline-flex; flex: none; align-items: center; gap: 9px; color: var(--text); font-size: 16px; font-weight: 760; letter-spacing: -.55px; white-space: nowrap; }
+.brandMark { display: grid; width: 32px; height: 30px; place-items: center; }
+.brandMark :global(.agent-mark) { width: 32px; height: 29px; }
+.brandAccent { color: var(--blue); }
+.divider { width: 1px; height: 21px; margin: 0 3px 0 6px; background: var(--line); }
+.productLabel { color: #8190a3; font-size: 8px; font-weight: 760; letter-spacing: 1.3px; }
+.navigation { display: flex; align-self: stretch; align-items: center; gap: 6px; margin: 0 auto; }
+.appWorkspace .navigation { display: none; }
+.appWorkspace .header { justify-content: space-between; }
+.navLink, .navActive { position: relative; display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid transparent; border-radius: 9px; color: #8e9bad; font-size: 11px; font-weight: 650; transition: color .18s, background .18s, border-color .18s; }
+.navLink svg, .navActive svg { width: 14px; height: 14px; }
+.navLink:hover { color: var(--text); background: #121923; }
+.navActive { border-color: #594720; color: #f3d76a; background: rgba(142, 106, 23, .22); }
+.headerActions { display: flex; align-items: center; gap: 15px; }
+.docsLink { display: inline-flex; align-items: center; gap: 6px; color: #8794a5; font-size: 10px; font-weight: 600; }
+.docsLink:hover { color: #dbe7f8; }
+.docsLink svg:first-child { width: 13px; height: 13px; }
+.docsLink svg:last-child { width: 11px; height: 11px; }
+.userChip { display: flex; align-items: center; gap: 8px; padding: 5px 9px 5px 5px; border: 1px solid #293441; border-radius: 10px; background: #111720; }
+.userAvatar { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #35538a; border-radius: 8px; color: #f3d76a; background: #182843; font-size: 11px; font-weight: 750; }
+.userIdentity { display: flex; max-width: 148px; flex-direction: column; gap: 2px; overflow: hidden; }
+.userIdentity strong { overflow: hidden; color: #dce5f1; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.userIdentity small { color: #8593a5; font-size: 8px; text-transform: capitalize; }
+.signIn { padding: 8px 13px; border: 1px solid #594720; border-radius: 8px; color: #b7ceff; background: #2a2212; font-size: 10px; font-weight: 700; }
+.signIn:hover { background: #1b2d4a; }
+@media (max-width: 760px) {
+  .header { min-height: 62px; flex-wrap: wrap; gap: 8px; padding: 8px 14px; }
+  .brand { font-size: 14px; }
+  .productLabel, .divider, .docsLink { display: none; }
+  .navigation { order: 3; width: 100%; justify-content: center; margin: 0; border-top: 1px solid rgba(50, 62, 77, .55); }
+  .navLink, .navActive { min-height: 34px; flex: 1; justify-content: center; font-size: 10px; }
+  .headerActions { margin-left: auto; }
+}
